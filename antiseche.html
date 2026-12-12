@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>Antisèche · Prendre la régie</title>
+<!-- Une page A4 à poser à côté du contrôleur. Les grilles et colonnes viennent du spectacle (spectacle.js). -->
+<script src="spectacle.js"></script>
+<style>
+@page { size: A4; margin: 12mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 10.5pt/1.35 -apple-system, "Helvetica Neue", sans-serif; color: #111; background: #fff; }
+.page { max-width: 186mm; margin: 0 auto; padding: 8mm 0; }
+h1 { font-size: 18pt; margin: 0 0 1mm; } h1 span { color: #B8860B; }
+.sub { color: #555; margin: 0 0 5mm; }
+h2 { font-size: 11.5pt; margin: 5mm 0 2mm; padding-bottom: 1mm; border-bottom: 1.5px solid #111; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+table { width: 100%; border-collapse: collapse; }
+td { padding: 1.3mm 1.5mm; border-bottom: .5px solid #ccc; vertical-align: top; }
+td:first-child { font-weight: 700; white-space: nowrap; width: 34%; }
+.grids td:first-child { width: 28%; }
+.cols { color: #333; font-size: 9.5pt; }
+.method { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm; }
+.method div { border: 1.2px solid #111; border-radius: 3mm; padding: 2mm; }
+.method b { display: block; font-size: 11pt; }
+.rules li { margin: 1mm 0; }
+.esc { display: inline-block; border: 1.2px solid #111; border-radius: 1.5mm; padding: 0 1.5mm; font-weight: 700; font-size: 9.5pt; }
+.print { position: fixed; right: 16px; top: 16px; padding: 8px 14px; border: none; border-radius: 8px; background: #4D70A6; color: #fff; font-weight: 600; cursor: pointer; }
+@media print { .print { display: none; } .page { padding: 0; } }
+</style>
+</head>
+<body>
+<button class="print" onclick="print()">Imprimer</button>
+<div class="page">
+  <h1>Prendre la <span>régie</span></h1>
+  <p class="sub" id="show">Antisèche à poser à côté du contrôleur (APC mini).</p>
+
+  <div class="two">
+    <div>
+      <h2>Les gestes</h2>
+      <table>
+        <tr><td>Appui sur un pad</td><td>Le son part. S'il a un projecteur, sa lumière aussi.</td></tr>
+        <tr><td>Réappui</td><td>Une ambiance s'arrête ; un bruitage repart du début.</td></tr>
+        <tr><td>Curseurs 1 à 6</td><td>Volume de la colonne (le même sur toutes les grilles).</td></tr>
+        <tr><td>Curseurs 7 · 8</td><td>Intensité lumineuse · couleurs.</td></tr>
+        <tr><td>Curseur 9</td><td>Volume d'Apple Music.</td></tr>
+        <tr><td>Carré rouge</td><td>Arrête les sons de la colonne. Sous la lumière : le Noir.</td></tr>
+        <tr><td>Carrés de droite</td><td>Changer de grille. Changer n'arrête rien ; un carré qui clignote = un son y joue.</td></tr>
+        <tr><td>Shift maintenu</td><td>Tout ce qui joue, toutes grilles. On peut l'arrêter d'ici.</td></tr>
+        <tr><td><span class="esc">Échap</span></td><td>Tout le son s'arrête. La lumière reste.</td></tr>
+      </table>
+    </div>
+    <div>
+      <h2>Lire une colonne</h2>
+      <table>
+        <tr><td>Le titre</td><td>La famille de sons.</td></tr>
+        <tr><td>De haut en bas</td><td>Du plus discret au plus fort.</td></tr>
+        <tr><td>La couleur</td><td>L'ambiance : bleu tendre, rouge danger, vert aventure…</td></tr>
+        <tr><td>Le projecteur</td><td>Ce pad allume aussi une lumière.</td></tr>
+        <tr><td>Colonnes 7 et 8</td><td>Les lumières, les mêmes sur toutes les grilles.</td></tr>
+      </table>
+      <h2>Règles de scène</h2>
+      <ul class="rules">
+        <li>Les voix des comédiens passent avant tout.</li>
+        <li>On baisse au curseur plutôt que de couper net.</li>
+        <li>On écoute avant d'appuyer ; un silence vaut mieux qu'un son à côté.</li>
+        <li>Le cadenas reste fermé : on ne peut rien casser.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>Penser sa régie</h2>
+  <div class="method">
+    <div><b>1 · Poser</b>Un décor (grille 1) et une lumière, dès que le lieu est dit.</div>
+    <div><b>2 · Colorer</b>Une émotion (grille 2), un lieu ou une époque (grille 3).</div>
+    <div><b>3 · Ponctuer</b>Un bruitage, une transition, au bon moment.</div>
+    <div><b>4 · Sortir</b>Baisser, carré rouge, Noir.</div>
+  </div>
+
+  <h2>Les grilles</h2>
+  <table class="grids" id="grids"></table>
+</div>
+<script>
+const SP = window.SPECTACLE;
+if (SP) {
+  document.getElementById("show").textContent = SP.show.replace(/^Sergent Bob - /, "") + " · à poser à côté du contrôleur (APC mini).";
+  document.getElementById("grids").innerHTML = SP.grids.map((g, i) => `<tr><td>${i + 1} · ${g.name}</td><td class="cols">${
+    g.columns.map((c, j) => `${j + 1} ${c.name.replace(/^[^\p{L}\p{N}]+/u, "")}`).join(" · ")}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>

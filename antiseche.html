@@ -10,13 +10,15 @@
 @page { size: A4 landscape; margin: 0; }
 html, body { margin: 0; background: #6B6E75; }
 .sheet { width: 1123px; margin: 24px auto; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
-.print { position: fixed; top: 16px; right: 16px; border: none; border-radius: 8px; padding: 10px 16px; background: #FFC93D; color: #1A1406; font: 600 14px -apple-system, sans-serif; cursor: pointer; }
+.actions { position: fixed; top: 16px; right: 16px; display: flex; gap: 8px; z-index: 10; }
+.print { display: inline-block; border: none; border-radius: 8px; padding: 10px 16px; background: #FFC93D; color: #1A1406; font: 600 14px -apple-system, sans-serif; text-decoration: none; cursor: pointer; }
+.print.sec { background: #FFFFFF; }
 .sheet { overflow: hidden; }
-@media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; break-after: page; } .sheet:last-of-type { break-after: auto; } .print { display: none; } }
+@media print { html, body { background: #fff; } .sheet { margin: 0; box-shadow: none; break-after: page; } .sheet:last-of-type { break-after: auto; } .actions { display: none; } }
 </style>
 </head>
 <body>
-<button class="print" onclick="print()">Imprimer</button>
+<div class="actions"><a class="print sec" href="antiseche.pdf" download="Lalabob - Antiseche.pdf">Télécharger en PDF</a><button class="print" onclick="print()">Imprimer</button></div>
 <div class="sheet">
 <div style="position: relative; width: 1123px; height: 794px; background: #FFFFFF; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; overflow: hidden">
 <div style="position: absolute; left: 40px; top: 32px; font-size: 26px; font-weight: 800; color: #111111">Antisèche · Prendre la régie</div><div style="position: absolute; left: 40px; top: 68px; font-size: 13px; color: #444444">Lalabob · Cabaret de Noël · à poser à côté du contrôleur</div><div style="position: absolute; left: 803px; top: 40px; width: 280px; text-align: right; font-size: 12px; line-height: 15px; color: #444444">Tutoriel :<br><b style="color: #111111">flodevbob.github.io/lalabob-tuto</b></div>

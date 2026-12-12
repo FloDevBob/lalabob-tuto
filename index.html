@@ -1250,7 +1250,7 @@ function showEnd() {
     <li><b>Carré rouge</b> : arrête la colonne ; sous la colonne 7, fait le Noir.</li>
     <li><b>Carrés de droite</b> : les grilles. <b>Shift</b> maintenu : tout ce qui joue.</li><li><b>Échap</b> : tous les sons s'arrêtent, la lumière reste.</li>
     <li>Et la méthode : <b>poser, colorer, ponctuer, sortir</b>.</li></ul>
-    <div class="row"><button class="btn sec" id="free">Jouer librement</button><span class="sp"></span><a class="btn pri" href="antiseche.html" target="_blank" style="text-decoration:none">Antisèche à imprimer</a></div>`, true);
+    <div class="row"><button class="btn sec" id="free">Jouer librement</button><span class="sp"></span><a class="btn sec" href="antiseche.pdf" download="Lalabob - Antiseche.pdf" style="text-decoration:none">Télécharger en PDF</a><a class="btn pri" href="antiseche.html" target="_blank" style="text-decoration:none">Antisèche à imprimer</a></div>`, true);
   $("#free").onclick = () => { $("#veil").hidden = true; S.atelier = null; frame = "all"; buildWin(); render(); };
 }
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove("show"), 2200); }
